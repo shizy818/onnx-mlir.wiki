@@ -70,6 +70,7 @@ JNI archive cnn.jar has been compiled.
 ```
 unzip -j cnn.jar libmodel.so
 ```
+![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_onnx.png)
 
 2. Copy OMTensor.h & OMtensorList.h to `/usr/local/include/onnx-mlir/Runtime/`. I don't know why those header files are not copied during `make install`, but test case should requires them.
 
