@@ -64,7 +64,7 @@ onnx-mlir --EmitJNI cnn.onnx
 JNI archive cnn.jar has been compiled.
 ```
 
-# Step 4: C benchmark test
+# Step 4: Google benchmark test for C
 
 1. Extract `libmodel.so` from `cnn.jar`
 ```
@@ -136,4 +136,10 @@ Load Average: 0.00, 0.03, 0.05
 Benchmark                                 Time             CPU   Iterations
 ---------------------------------------------------------------------------
 BM_Cnn_Benchmark/iterations:1000    5840988 ns      5839765 ns         1000
+```
+
+# Step 5: JMH benchmark test for JNI
+
+Main.java
+```java
 ```
