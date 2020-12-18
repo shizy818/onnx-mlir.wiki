@@ -54,3 +54,10 @@ model.summary()
 onnx_model = keras2onnx.convert_keras(model, model.name)
 onnx.save_model(onnx_model, "cnn.onnx")
 ```
+
+# Step 3: Compile to ONNX-MLIR binary model
+
+```shell
+onnx-mlir --EmitJNI cnn.onnx
+JNI archive cnn.jar has been compiled.
+```
