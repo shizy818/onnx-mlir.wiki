@@ -114,7 +114,7 @@ static void BM_Cnn_Benchmark(benchmark::State& state) {
 }
 
 // Register the function as a benchmark
-BENCHMARK(BM_Cnn_Benchmark);
+BENCHMARK(BM_Cnn_Benchmark)->Iterations(1000);
 // Run the benchmark
 BENCHMARK_MAIN();
 ```
@@ -122,19 +122,18 @@ BENCHMARK_MAIN();
 Compile and execute
 
 ```shell
-g++ main.cc -std=c++11 -pthread -lbenchmark libmodel.so -o main
-# set LD_LIBRARY_PATH
-export LD_LIBRARY_PATH=/root/tf2.x/benchmark/
-./main
+$ g++ main.cc -std=c++11 -pthread -lbenchmark libmodel.so -o main
+$ export LD_LIBRARY_PATH=/root/tf2.x/benchmark/
+$ ./main
 Running ./main
 Run on (8 X 2200 MHz CPU s)
 CPU Caches:
   L1 Data 32 KiB (x8)
   L1 Instruction 32 KiB (x8)
   L2 Unified 4096 KiB (x8)
-Load Average: 0.08, 0.15, 0.09
------------------------------------------------------------
-Benchmark                 Time             CPU   Iterations
------------------------------------------------------------
-BM_Cnn_Benchmark    6355090 ns      6351200 ns           85
+Load Average: 0.00, 0.03, 0.05
+---------------------------------------------------------------------------
+Benchmark                                 Time             CPU   Iterations
+---------------------------------------------------------------------------
+BM_Cnn_Benchmark/iterations:1000    5840988 ns      5839765 ns         1000
 ```
