@@ -1,8 +1,10 @@
-# Packages prerequisite
+# Prerequisite
 
 * tensorflow 2.3.1
 * onnx 1.8.0
 * keras2onnx 1.7.1
+* onnx-mlir
+* google benchmark
 
 # Step1: Train the model following Tensorfor 2.x Guide
 
@@ -60,4 +62,79 @@ onnx.save_model(onnx_model, "cnn.onnx")
 ```shell
 onnx-mlir --EmitJNI cnn.onnx
 JNI archive cnn.jar has been compiled.
+```
+
+# Step 4: C benchmark test
+
+1. Extract `libmodel.so` from `cnn.jar`
+```
+unzip -j cnn.jar libmodel.so
+```
+
+2. Copy OMTensor.h & OMtensorList.h to `/usr/local/include/onnx-mlir/Runtime/`. I don't know why those header files are not copied during `make install`, but test case should requires them.
+
+```
+cp /root/github/onnx-mlir/include/onnx-mlir/Runtime/OMT* /usr/local/include/onnx-mlir/Runtime/
+```
+
+3. run test
+
+main.cc
+```cc
+#include <OnnxMlirRuntime.h>
+#include <stdio.h>
+#include <benchmark/benchmark.h>
+
+extern "C" OMTensorList *run_main_graph(OMTensorList *);
+
+static void BM_Cnn_Benchmark(benchmark::State& state) {
+  // Perform setup here
+  int64_t shape[] = {1, 32, 32, 3};     // NHWC
+  int64_t rank = 4;
+
+  // Construct x1 omt filled with 1.
+  int sz = 1 * 32 * 32 * 3;
+  float x1Data[sz];
+  for(int i = 0; i < sz; i++)
+    x1Data[i] = 0.5f;
+  OMTensor *x1 = omTensorCreate(x1Data, shape, rank, ONNX_TYPE_FLOAT);
+  
+  // Construct a list of omts as input.
+  OMTensor *list[1] = {x1};
+  OMTensorList *input = omTensorListCreate(list, 1);
+
+  for (auto _ : state) {
+    // This code gets timed
+    // Call the compiled onnx model function.
+    OMTensorList *outputList = run_main_graph(input);
+
+    // Get the first omt as output.
+    OMTensor *y = omTensorListGetOmtByIndex(outputList, 0);
+  }
+}
+
+// Register the function as a benchmark
+BENCHMARK(BM_Cnn_Benchmark);
+// Run the benchmark
+BENCHMARK_MAIN();
+```
+
+Compile and execute
+
+```shell
+g++ main.cc -std=c++11 -pthread -lbenchmark libmodel.so -o main
+# set LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/root/tf2.x/benchmark/
+./main
+Running ./main
+Run on (8 X 2200 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x8)
+  L1 Instruction 32 KiB (x8)
+  L2 Unified 4096 KiB (x8)
+Load Average: 0.08, 0.15, 0.09
+-----------------------------------------------------------
+Benchmark                 Time             CPU   Iterations
+-----------------------------------------------------------
+BM_Cnn_Benchmark    6355090 ns      6351200 ns           85
 ```
