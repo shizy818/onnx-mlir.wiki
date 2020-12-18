@@ -143,6 +143,7 @@ BM_Cnn_Benchmark/iterations:1000    5840988 ns      5839765 ns         1000
 Project structure:
 ```
 java-benchmark
+  |-- cnn.jar
   |-- pom.xml
   |-- my-repo
     |-- org
@@ -160,7 +161,7 @@ java-benchmark
 
 ```shell
 $ mkdir java-benchmark && cd java-benchmark
-$ mvn deploy:deploy-file -Dfile=/<path>/cnn.jar -DgroupId=org.benchmark -DartifactId=cnn -Dversion=1.0 \
+$ mvn deploy:deploy-file -Dfile=./cnn.jar -DgroupId=org.benchmark -DartifactId=cnn -Dversion=1.0 \
     -Dpackaging=jar -Durl=file:./my-repo/ -DrepositoryId=maven-repository -DupdateReleaseInfo=true
 ```
 
@@ -377,4 +378,17 @@ Result "org.sample.Main.run_main_graph":
 
 Benchmark            Mode  Cnt        Score        Error  Units
 Main.run_main_graph  avgt    5  5776447.288 ± 269664.943  ns/op
+```
+
+# Step 6: ONNX Runtime benchmark for C
+
+Project structure:
+```
+onnxruntime-benchmark
+  |-- cnn.onnx
+  |-- CMakeLists.txt
+  |-- main.cc
+  |-- third_party
+    |-- benchmark
+    |-- onnxruntime
 ```
