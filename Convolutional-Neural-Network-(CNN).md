@@ -78,9 +78,8 @@ $ unzip -j cnn.jar libmodel.so
 $ cp /root/github/onnx-mlir/include/onnx-mlir/Runtime/OMT* /usr/local/include/onnx-mlir/Runtime/
 ```
 
-3. run test
+3. main.cc
 
-main.cc
 ```cc
 #include <OnnxMlirRuntime.h>
 #include <stdio.h>
@@ -120,7 +119,7 @@ BENCHMARK(BM_Cnn_Benchmark)->Iterations(1000);
 BENCHMARK_MAIN();
 ```
 
-Compile and execute
+4. Compile and execute
 
 ```shell
 $ g++ main.cc -std=c++11 -pthread -lbenchmark libmodel.so -o main
@@ -161,7 +160,8 @@ java-benchmark
 
 ```shell
 $ mkdir java-benchmark && cd java-benchmark
-$ mvn deploy:deploy-file -Dfile=/<path>/cnn.jar -DgroupId=org.benchmark -DartifactId=cnn -Dversion=1.0 -Dpackaging=jar -Durl=file:./my-repo/ -DrepositoryId=maven-repository -DupdateReleaseInfo=true
+$ mvn deploy:deploy-file -Dfile=/<path>/cnn.jar -DgroupId=org.benchmark -DartifactId=cnn -Dversion=1.0 \
+    -Dpackaging=jar -Durl=file:./my-repo/ -DrepositoryId=maven-repository -DupdateReleaseInfo=true
 ```
 
 2. pom.xml
@@ -319,6 +319,62 @@ $ mvn deploy:deploy-file -Dfile=/<path>/cnn.jar -DgroupId=org.benchmark -Dartifa
 
 ```
 
-Main.java
+3. src/main/java/org/sample/Main.java
+
 ```java
+package org.sample;
+
+import org.openjdk.jmh.annotations.*;
+import org.openjdk.jmh.runner.Runner;
+import org.openjdk.jmh.runner.RunnerException;
+import org.openjdk.jmh.runner.options.Options;
+import org.openjdk.jmh.runner.options.OptionsBuilder;
+
+import com.ibm.onnxmlir.*;
+import java.util.Arrays;
+import java.util.concurrent.TimeUnit;
+
+@BenchmarkMode(Mode.AverageTime)
+@OutputTimeUnit(TimeUnit.NANOSECONDS)
+@State(Scope.Benchmark)
+@Fork(1)
+@Warmup(iterations = 1)
+@Measurement(iterations = 5)
+public class Main {
+    private OMTensorList inputs;
+
+    @Setup(Level.Trial)
+    public void init() {
+        long[] shape = new long[] {1, 32, 32, 3};     // NHWC
+        int sz = 1 * 32 * 32 * 3;
+        float[] x1Data = new float[1 * 32 * 32 * 3];
+        for(int i = 0; i < sz; i++)
+            x1Data[i] = 0.5f;
+
+        OMTensor[] omts = new OMTensor[1];
+        omts[0] = new OMTensor(x1Data, shape);
+        inputs = new OMTensorList(omts);
+    }
+
+    @Benchmark
+    public void run_main_graph() {
+        OMTensorList outputs = DynEntryPoint.main_graph(inputs);
+
+        // System.out.println(Arrays.toString(outputs.getOmtByIndex(0).getShape()));
+    }
+}
+```
+
+4. Compile and execute
+
+```shell
+$ mvn clean package
+$ java -jar target/benchmarks.jar
+Result "org.sample.Main.run_main_graph":
+  5776447.288 ±(99.9%) 269664.943 ns/op [Average]
+  (min, avg, max) = (5703794.257, 5776447.288, 5865072.441), stdev = 70031.129
+  CI (99.9%): [5506782.345, 6046112.231] (assumes normal distribution)
+
+Benchmark            Mode  Cnt        Score        Error  Units
+Main.run_main_graph  avgt    5  5776447.288 ± 269664.943  ns/op
 ```
