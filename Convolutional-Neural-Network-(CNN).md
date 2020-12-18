@@ -1,4 +1,10 @@
-# Train the model following Tensorfor 2.x Guide
+# Packages prerequisite
+
+* tensorflow 2.3.1
+* onnx 1.8.0
+* keras2onnx 1.7.1
+
+# Step1: Train the model following Tensorfor 2.x Guide
 
 [https://www.tensorflow.org/tutorials/images/cnn](https://www.tensorflow.org/tutorials/images/cnn)
 
@@ -29,4 +35,22 @@ model.compile(optimizer='adam',
 
 history = model.fit(train_images, train_labels, epochs=3, 
                     validation_data=(test_images, test_labels))
+
+# save to HDF5 format
+model.save('cnn.h5')
+```
+
+# Step 2: Convert Keras model to ONNX model
+
+```python
+from tensorflow.keras.models import load_model 
+import keras2onnx
+import onnx
+
+# convert to ONNX
+model = load_model('cnn.h5')
+model.summary()
+
+onnx_model = keras2onnx.convert_keras(model, model.name)
+onnx.save_model(onnx_model, "cnn.onnx")
 ```
