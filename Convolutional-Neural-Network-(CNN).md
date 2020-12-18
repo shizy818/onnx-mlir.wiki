@@ -60,22 +60,22 @@ onnx.save_model(onnx_model, "cnn.onnx")
 # Step 3: Compile to ONNX-MLIR binary model
 
 ```shell
-onnx-mlir --EmitJNI cnn.onnx
+$ onnx-mlir --EmitJNI cnn.onnx
 JNI archive cnn.jar has been compiled.
 ```
+![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_onnx.png)
 
 # Step 4: Google benchmark test for C
 
 1. Extract `libmodel.so` from `cnn.jar`
 ```
-unzip -j cnn.jar libmodel.so
+$ unzip -j cnn.jar libmodel.so
 ```
-![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_onnx.png)
 
-2. Copy OMTensor.h & OMtensorList.h to `/usr/local/include/onnx-mlir/Runtime/`. I don't know why those header files are not copied during `make install`, but test case should requires them.
+2. Copy OMTensor.h & OMtensorList.h to `/usr/local/include/onnx-mlir/Runtime/`. I don't know why those header files are not copied during onnx-mlir `make install`, but test case should requires them.
 
 ```
-cp /root/github/onnx-mlir/include/onnx-mlir/Runtime/OMT* /usr/local/include/onnx-mlir/Runtime/
+$ cp /root/github/onnx-mlir/include/onnx-mlir/Runtime/OMT* /usr/local/include/onnx-mlir/Runtime/
 ```
 
 3. run test
