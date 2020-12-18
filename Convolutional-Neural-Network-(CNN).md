@@ -3,6 +3,8 @@
 * tensorflow 2.3.1
 * onnx 1.8.0
 * keras2onnx 1.7.1
+* pytest-benchmark 3.2.3
+* onnxruntime 1.6.0
 * onnx-mlir
 * google benchmark
 
@@ -380,7 +382,42 @@ Benchmark            Mode  Cnt        Score        Error  Units
 Main.run_main_graph  avgt    5  5776447.288 ± 269664.943  ns/op
 ```
 
-# Step 6: ONNX Runtime benchmark for C
+# Step 6: ONNX Runtime benchmark for Python
+
+1. onnxrt-benchmark.py
+
+```python
+import onnxruntime as rt
+import numpy as np
+
+# input value (batch_size, seq_length, input_size)
+x_val = np.random.rand(1, 32, 32, 3).astype(np.float32, copy=False)
+
+# load lstm onnx model
+sess = rt.InferenceSession("./cnn.onnx")
+input_name = sess.get_inputs()[0].name
+label_name = sess.get_outputs()[0].name
+
+
+def predict(input):
+    sess.run([label_name], {input_name: input})[0]
+
+def test_inference(benchmark):
+    benchmark.pedantic(predict, kwargs={"input": x_val}, rounds=1000)
+```
+
+2. Execute
+
+```shell
+$ py.test onnxrt-benchmark.py
+--------------------------------------------------- benchmark: 1 tests --------------------------------------------------
+Name (time in us)         Min       Max      Mean   StdDev    Median      IQR  Outliers  OPS (Kops/s)  Rounds  Iterations
+-------------------------------------------------------------------------------------------------------------------------
+test_inference        98.2657  455.7823  112.6780  16.7117  110.1021  11.7151     59;46        8.8748    1000           1
+-------------------------------------------------------------------------------------------------------------------------
+```
+
+# Step 7: ONNX Runtime benchmark for C
 
 Project structure:
 ```
