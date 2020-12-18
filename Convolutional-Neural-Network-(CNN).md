@@ -1,10 +1,11 @@
 # Prerequisite
 
 * tensorflow 2.3.1
-* onnx 1.8.0
+* onnx 1.7.0
 * keras2onnx 1.7.1
 * pytest-benchmark 3.2.3
-* onnxruntime 1.6.0
+* protobuf 3.12.0
+* onnxruntime 1.5.3
 * onnx-mlir
 * google benchmark
 
@@ -421,11 +422,20 @@ test_inference        98.2657  455.7823  112.6780  16.7117  110.1021  11.7151   
 
 Project structure:
 ```
-onnxruntime-benchmark
+onnxrt-benchmark
   |-- cnn.onnx
   |-- CMakeLists.txt
   |-- main.cc
   |-- third_party
-    |-- benchmark
+    |-- google-benchmark
     |-- onnxruntime
+```
+
+1. clone google-benchmark & onnxruntime project
+
+```shell
+$ mkdir onnxrt-benchmark && cd onnxrt-benchmark
+$ mkdir third_party && cd third_party
+$ git clone https://github.com/tjingrant/google-benchmark.git
+$ git clone --recursive -b v1.5.3 https://github.com/microsoft/onnxruntime.git
 ```
