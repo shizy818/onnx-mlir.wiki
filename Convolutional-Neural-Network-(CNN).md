@@ -602,5 +602,15 @@ BENCHMARK_MAIN();
 ```shell
 $ cmake . && make -j8
 $ ./main
-
+Running ./main
+Run on (8 X 2200 MHz CPU s)
+CPU Caches:
+  L1 Data 32K (x8)
+  L1 Instruction 32K (x8)
+  L2 Unified 4096K (x8)
+Load Average: 4.48, 4.70, 2.47
+------------------------------------------------------
+Benchmark           Time             CPU   Iterations
+------------------------------------------------------
+BM_Predict     320822 ns       320735 ns         1944
 ```
