@@ -237,3 +237,4 @@ Same as [https://github.com/shizy818/onnx-mlir/wiki/Convolutional-Neural-Network
 | Platform  | Batch size    | onnx-mlir C | onnx-mlir JNI | onnxrt Python | onnxrt C |
 | --------- | ------------- | ----------- | ------------- | ------------- | -------- |
 | x86       | 1             | 2886us      |               | 90us          | 80us     |
+| zLinux    | 1
