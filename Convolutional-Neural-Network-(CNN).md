@@ -70,6 +70,13 @@ JNI archive cnn.jar has been compiled.
 
 # Step 4: Google benchmark test for C
 
+Project structure:
+```
+c-benchmark
+  |-- libmodel.so
+  |-- main.cc
+```
+
 1. Extract `libmodel.so` from `cnn.jar`
 ```
 $ unzip -j cnn.jar libmodel.so
