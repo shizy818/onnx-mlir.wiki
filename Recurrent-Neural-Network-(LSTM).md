@@ -203,5 +203,5 @@ lstm_model = tf.keras.models.Sequential([
 history = compile_and_fit(lstm_model, wide_window)
 
 # save to HDF5 format
-model.save('lstm.h5')
+lstm_model.save('lstm.h5')
 ```
