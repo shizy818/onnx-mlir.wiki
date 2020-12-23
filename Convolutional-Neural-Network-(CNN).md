@@ -351,7 +351,7 @@ public class Main {
     public void init() {
         long[] shape = new long[] {1, 32, 32, 3};     // NHWC
         int sz = 1 * 32 * 32 * 3;
-        float[] x1Data = new float[1 * 32 * 32 * 3];
+        float[] x1Data = new float[sz];
         for(int i = 0; i < sz; i++)
             x1Data[i] = 0.5f;
 
