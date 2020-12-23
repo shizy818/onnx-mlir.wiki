@@ -205,3 +205,27 @@ history = compile_and_fit(lstm_model, wide_window)
 # save to HDF5 format
 lstm_model.save('lstm.h5')
 ```
+
+# Step 2: Convert Keras model to ONNX model
+
+```python
+from tensorflow.keras.models import load_model 
+import keras2onnx
+import onnx
+
+# convert to ONNX
+model = load_model('lstm.h5')
+model.summary()
+
+onnx_model = keras2onnx.convert_keras(model, model.name)
+onnx.save_model(onnx_model, "lstm.onnx")
+```
+
+# Step 3: Compile to ONNX-MLIR binary model
+
+```
+$ onnx-mlir --EmitJNI lstm.onnx
+JNI archive lstm.jar has been compiled.
+```
+
+![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_onnx.png)
