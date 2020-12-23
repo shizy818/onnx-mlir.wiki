@@ -228,4 +228,8 @@ $ onnx-mlir --EmitJNI lstm.onnx
 JNI archive lstm.jar has been compiled.
 ```
 
-![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_onnx.png)
+![LSTM ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/lstm_onnx.png)
+
+# Step 4 - 7 Benchmark
+
+Same as [https://github.com/shizy818/onnx-mlir/wiki/Convolutional-Neural-Network-(CNN)](https://github.com/shizy818/onnx-mlir/wiki/Convolutional-Neural-Network-(CNN))
