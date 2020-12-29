@@ -79,7 +79,7 @@ Step 2: Convert Tensorflow model to ONNX model
 $ python -m tf2onnx.convert --saved-model ./transfer_learn --output transfer_learn.onnx --opset 10
 ```
 
-![https://github.com/shizy818/onnx-mlir/blob/wiki/transfer_learning.png](https://github.com/shizy818/onnx-mlir/blob/wiki/transfer_learning.png)
+![Transfer Learning ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/transfer_learning.png)
 
 # Step 3: Compile to ONNX-MLIR binary model
 
