@@ -238,3 +238,26 @@ Same as [https://github.com/shizy818/onnx-mlir/wiki/Convolutional-Neural-Network
 | --------- | ------------- | ----------- | ------------- | ------------- | -------- |
 | x86       | 1             | 2886us      |               | 90us          | 80us     |
 | zLinux    | 1
+
+# Option: using tf2onnx
+
+```python
+# save to SavedModel format
+lstm_model.save('lstm')
+```
+
+Convert model to ONNX model
+
+```shell
+$ python -m tf2onnx.convert --saved-model ./lstm --output lstm.onnx --opset 10
+```
+![LSTM ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/lstm_onnx_1.png)
+
+Compile to ONNX-MLIR binary model
+
+```shell
+$ onnx-mlir --EmitJNI lstm.onnx
+datatype for attribute is not implemented
+UNREACHABLE executed at /root/github/onnx-mlir/src/Builder/FrontendDialectTransformer.cpp:168!
+Aborted
+```
