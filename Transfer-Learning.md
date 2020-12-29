@@ -94,5 +94,5 @@ error: Shape inference failed, 110 operations couldn't be inferred
 
 | Platform  | Batch size    | onnx-mlir C | onnx-mlir JNI | onnxrt Python | onnxrt C |
 | --------- | ------------- | ----------- | ------------- | ------------- | -------- |
-| x86       | 1             | x           | x             | 8ms           | 80us     |
+| x86       | 1             | x           | x             | 8ms           | 20ms     |
 | zLinux    | 1
