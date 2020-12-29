@@ -63,3 +63,9 @@ history = model.fit(train_dataset,
 # save to SavedModel format
 model.save('transfer_learning')
 ```
+
+Step 2: Convert Tensorflow model to ONNX model
+
+```shell
+$ python -m tf2onnx.convert --saved-model ./transfer_learn --output transfer_learn.onnx --opset 10
+```
