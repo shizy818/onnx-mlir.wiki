@@ -221,14 +221,14 @@ onnx_model = keras2onnx.convert_keras(model, model.name)
 onnx.save_model(onnx_model, "lstm.onnx")
 ```
 
+![LSTM ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/lstm_onnx.png)
+
 # Step 3: Compile to ONNX-MLIR binary model
 
 ```
 $ onnx-mlir --EmitJNI lstm.onnx
 JNI archive lstm.jar has been compiled.
 ```
-
-![LSTM ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/lstm_onnx.png)
 
 # Step 4 - 7 Benchmark
 
