@@ -52,19 +52,10 @@ history = model.fit(
 model.save('word_embeddings.h5')
 ```
 
-# Step 2: Convert Keras model to ONNX model
+# Step 2: Convert Tensorflow model to ONNX model
 
-```python
-from tensorflow.keras.models import load_model 
-import keras2onnx
-import onnx
-
-# convert to ONNX
-model = load_model('word_embeddings.h5')
-model.summary()
-
-onnx_model = keras2onnx.convert_keras(model, model.name)
-onnx.save_model(onnx_model, "word_embeddings.onnx")
+```shell
+$ python -m tf2onnx.convert --saved-model ./word_embeddings --output word_embeddings.onnx --opset 10
 ```
 
 ![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/word_embeddings.png)
