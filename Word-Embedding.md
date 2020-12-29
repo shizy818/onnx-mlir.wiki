@@ -24,6 +24,9 @@ import tensorflow_datasets as tfds
     split = (tfds.Split.TRAIN, tfds.Split.TEST), 
     with_info=True, as_supervised=True)
 
+train_batches = train_data.shuffle(1000).padded_batch(10)
+test_batches = test_data.shuffle(1000).padded_batch(10)
+
 # encoder
 encoder = info.features['text'].encoder
 
