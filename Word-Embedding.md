@@ -58,7 +58,7 @@ model.save('word_embeddings.h5')
 $ python -m tf2onnx.convert --saved-model ./word_embeddings --output word_embeddings.onnx --opset 10
 ```
 
-![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/word_embeddings.png)
+![Word Embedding ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/word_embeddings.png)
 
 # Step 3: Compile to ONNX-MLIR binary model
 
