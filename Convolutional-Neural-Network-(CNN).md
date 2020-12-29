@@ -60,13 +60,14 @@ onnx_model = keras2onnx.convert_keras(model, model.name)
 onnx.save_model(onnx_model, "cnn.onnx")
 ```
 
+![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_onnx.png)
+
 # Step 3: Compile to ONNX-MLIR binary model
 
 ```shell
 $ onnx-mlir --EmitJNI cnn.onnx
 JNI archive cnn.jar has been compiled.
 ```
-![CNN ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_onnx.png)
 
 # Step 4: Google benchmark test for C
 
