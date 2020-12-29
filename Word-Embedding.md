@@ -72,5 +72,5 @@ JNI archive word_embeddings.jar has been compiled.
 
 | Platform  | Batch size    | onnx-mlir C | onnx-mlir JNI | onnxrt Python | onnxrt C |
 | --------- | ------------- | ----------- | ------------- | ------------- | -------- |
-| x86       | 1             | x           | x             | 8ms           | 20ms     |
+| x86       | 1             | 435us       | 740us         | 18us          | 13us     |
 | zLinux    | 1
