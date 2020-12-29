@@ -2,7 +2,7 @@
 
 * tensorflow 2.3.1
 * onnx 1.7.0
-* keras2onnx 1.7.1
+* tf2onnx 1.7.2
 * pytest-benchmark 3.2.3
 * protobuf 3.12.0
 * onnxruntime 1.5.3
@@ -66,3 +66,11 @@ $ python -m tf2onnx.convert --saved-model ./word_embeddings --output word_embedd
 $ onnx-mlir --EmitJNI word_embeddings.onnx
 JNI archive word_embeddings.jar has been compiled.
 ```
+
+
+# Step 4 - 7 Benchmark
+
+| Platform  | Batch size    | onnx-mlir C | onnx-mlir JNI | onnxrt Python | onnxrt C |
+| --------- | ------------- | ----------- | ------------- | ------------- | -------- |
+| x86       | 1             | x           | x             | 8ms           | 20ms     |
+| zLinux    | 1
