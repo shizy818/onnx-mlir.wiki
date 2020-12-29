@@ -78,3 +78,14 @@ Step 2: Convert Tensorflow model to ONNX model
 ```shell
 $ python -m tf2onnx.convert --saved-model ./transfer_learn --output transfer_learn.onnx --opset 10
 ```
+
+![https://github.com/shizy818/onnx-mlir/blob/wiki/transfer_learning.png](https://github.com/shizy818/onnx-mlir/blob/wiki/transfer_learning.png)
+
+# Step 3: Compile to ONNX-MLIR binary model
+
+```shell
+$ onnx-mlir --EmitJNI transfer_learning.onnx
+error: onnx.Clip: inferShapes() not implemented
+.....
+error: Shape inference failed, 110 operations couldn't be inferred
+```
