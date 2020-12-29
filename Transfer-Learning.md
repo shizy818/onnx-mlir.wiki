@@ -89,3 +89,10 @@ error: onnx.Clip: inferShapes() not implemented
 .....
 error: Shape inference failed, 110 operations couldn't be inferred
 ```
+
+# Step 4 - 7 Benchmark
+
+| Platform  | Batch size    | onnx-mlir C | onnx-mlir JNI | onnxrt Python | onnxrt C |
+| --------- | ------------- | ----------- | ------------- | ------------- | -------- |
+| x86       | 1             | x           | x             | 8ms           | 80us     |
+| zLinux    | 1
