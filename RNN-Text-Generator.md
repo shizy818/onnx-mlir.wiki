@@ -71,4 +71,31 @@ model.compile(optimizer='adam', loss=loss)
 EPOCHS = 3
 history = model.fit(dataset, epochs=EPOCHS)
 
+
+# save to HDF5 format
+lstm_model.save('rnn_text_generator.h5')
+```
+
+# Step 2: Convert Keras model to ONNX model
+
+```python
+from tensorflow.keras.models import load_model 
+import keras2onnx
+import onnx
+
+# convert to ONNX
+model = load_model('rnn_text_generator.h5')
+model.summary()
+
+onnx_model = keras2onnx.convert_keras(model, model.name)
+onnx.save_model(onnx_model, "rnn_text_generator.onnx")
+```
+
+![RNN Text Generator ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/rnn_text_generator.png)
+
+# Step 3: Compile to ONNX-MLIR binary model
+
+```
+$ onnx-mlir --EmitJNI rnn_text_generator.onnx
+JNI archive rnn_text_generator.jar has been compiled.
 ```
