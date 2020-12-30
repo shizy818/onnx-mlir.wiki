@@ -44,9 +44,13 @@ keras_estimator = tf.keras.estimator.model_to_estimator(
 keras_estimator.train(input_fn=input_fn, steps=500)
 
 # export SavedModel
-serving_input_fn = tf.estimator.export.build_parsing_serving_input_receiver_fn(
-    tf.feature_column.make_parse_example_spec(
-        [tf.feature_column.numeric_column(model.input_names[0], shape=model.input_shape[1:])]))
+def serving_input_fn():
+    """Build the serving inputs."""
+    input_name = model.input_names[0]
+    input_shape = model.input_shape
+    inputs = {input_name: tf.keras.Input(name=input_name, shape=input_shape, dtype=tf.float32)}
+
+    return tf.estimator.export.ServingInputReceiver(inputs, inputs)
 
 keras_estimator.export_saved_model("keras2estimator", serving_input_fn)
 ```
