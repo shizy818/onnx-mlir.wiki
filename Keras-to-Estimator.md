@@ -1,3 +1,18 @@
+# Prerequisite
+
+* tensorflow 2.3.1
+* onnx 1.7.0
+* tf2onnx 1.7.2
+* pytest-benchmark 3.2.3
+* protobuf 3.12.0
+* onnxruntime 1.5.3
+* onnx-mlir
+* google benchmark
+
+# Step1: Train the model following Tensorfor 2.x Guide
+
+[https://www.tensorflow.org/tutorials/estimator/keras_model_to_estimator](https://www.tensorflow.org/tutorials/estimator/keras_model_to_estimator)
+
 ```python
 import tensorflow as tf
 import numpy as np
@@ -34,4 +49,10 @@ serving_input_fn = tf.estimator.export.build_parsing_serving_input_receiver_fn(
         [tf.feature_column.numeric_column(model.input_names[0], shape=model.input_shape[1:])]))
 
 keras_estimator.export_saved_model("keras2estimator", serving_input_fn)
+```
+
+Step 2: Convert Tensorflow model to ONNX model
+
+```shell
+$ python -m tf2onnx.convert --saved-model ./keras2estimator/1609306709 --output keras2esitmator.onnx --opset 10
 ```
