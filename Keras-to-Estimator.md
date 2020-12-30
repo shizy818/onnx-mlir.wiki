@@ -60,3 +60,5 @@ Step 2: Convert Tensorflow model to ONNX model
 ```shell
 $ python -m tf2onnx.convert --saved-model ./keras2estimator/1609306709 --output keras2esitmator.onnx --opset 10
 ```
+
+![Keras2Estimator ONNX](https://github.com/shizy818/onnx-mlir/blob/wiki/keras2estimator.png)
