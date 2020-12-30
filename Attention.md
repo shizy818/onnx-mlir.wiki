@@ -1,3 +1,18 @@
+# Prerequisite
+
+* tensorflow 2.3.1
+* onnx 1.7.0
+* tf2onnx 1.7.2
+* pytest-benchmark 3.2.3
+* protobuf 3.12.0
+* onnxruntime 1.5.3
+* onnx-mlir
+* google benchmark
+
+# Step1: Train the model following Tensorfor 2.x Guide
+
+[https://www.tensorflow.org/tutorials/text/nmt_with_attention](https://www.tensorflow.org/tutorials/text/nmt_with_attention)
+
 ```python
 import io
 import os
@@ -192,6 +207,15 @@ for epoch in range(EPOCHS):
         total_loss += batch_loss
 
 # save model
-encoder.save('attention-encoder')
-decoder.save('attention-decoder')
+encoder.save('attention_encoder')
+decoder.save('attention_decoder')
 ```
+
+Step 2: Convert Tensorflow model to ONNX model
+
+```shell
+$ python -m tf2onnx.convert --saved-model ./attention_decoder --output attention_decoder.onnx --opset 10
+$ python -m tf2onnx.convert --saved-model ./attention_encoder --output attention_encoder.onnx --opset 10
+```
+
+attention_encoder & attention_decoder have multiple inputs, which can not be handled by onnx-mlir.
