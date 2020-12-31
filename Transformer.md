@@ -2,7 +2,7 @@
 
 * tensorflow 2.3.1
 * onnx 1.7.0
-* keras2onnx 1.7.1
+* tf2onnx 1.7.2
 * pytest-benchmark 3.2.3
 * protobuf 3.12.0
 * onnxruntime 1.5.3
@@ -475,4 +475,9 @@ for epoch in range(EPOCHS):
 
 # SavedModel
 transformer.save('transformer')
+```
+
+# Step 2: Convert Tensorflow model to ONNX model
+```shell
+$ python -m tf2onnx.convert --saved-model ./transformer --output transformer.onnx --opset 10
 ```
