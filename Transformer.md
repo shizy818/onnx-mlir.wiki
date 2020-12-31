@@ -11,7 +11,7 @@
 
 # Step1: Train the model following Tensorfor 2.x Guide
 
-[https://www.tensorflow.org/tutorials/text/nmt_with_attention](https://www.tensorflow.org/tutorials/text/nmt_with_attention)
+[https://www.tensorflow.org/tutorials/text/transformer](https://www.tensorflow.org/tutorials/text/transformer)
 
 ```python
 import tensorflow_datasets as tfds
@@ -19,7 +19,6 @@ import tensorflow as tf
 
 import time
 import numpy as np
-import matplotlib.pyplot as plt
 
 # prepare data
 examples, metadata = tfds.load('ted_hrlr_translate/pt_to_en', with_info=True,
