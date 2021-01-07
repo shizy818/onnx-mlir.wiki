@@ -480,3 +480,17 @@ transformer.save('transformer')
 ```shell
 $ python -m tf2onnx.convert --saved-model ./transformer --output transformer.onnx --opset 10
 ```
+
+Step 3: Compile to ONNX-MLIR binary model
+
+```shell
+$ onnx-mlir --EmitJNI transformer.onnx
+error: 'onnx.If' op result #0 must be tensor of 8-bit unsigned integer values or tensor of 16-bit unsigned integer values or tensor of 32-bit unsigned integer values or tensor of 64-bit unsigned integer values or tensor of 8-bit signless integer values or tensor of 16-bit signless integer values or tensor of 32-bit signless integer values or tensor of 64-bit signless integer values or tensor of 16-bit float values or tensor of 32-bit float values or tensor of 64-bit float values or tensor of stirng type values or tensor of 1-bit signless integer values or tensor of complex type with 32-bit float elements values or tensor of complex type with 64-bit float elements values or memref of any type values, but got 'none'
+error: operand #0 does not dominate this use
+error: operand #0 does not dominate this use
+error: 'onnx.Dropout' op operand #0 must be tensor of 16-bit float values or tensor of 32-bit float values or tensor of 64-bit float values or memref of any type values, but got 'none'
+error: 'onnx.Identity' op operand #0 must be tensor of 8-bit unsigned integer values or tensor of 16-bit unsigned integer values or tensor of 32-bit unsigned integer values or tensor of 64-bit unsigned integer values or tensor of 8-bit signless integer values or tensor of 16-bit signless integer values or tensor of 32-bit signless integer values or tensor of 64-bit signless integer values or tensor of 16-bit float values or tensor of 32-bit float values or tensor of 64-bit float values or tensor of stirng type values or tensor of 1-bit signless integer values or tensor of complex type with 32-bit float elements values or tensor of complex type with 64-bit float elements values or memref of any type values, but got 'none'
+error: operand #0 does not dominate this use
+error: operand #0 does not dominate this use
+error: 'onnx.Dropout' op operand #0 must be tensor of 16-bit float values or tensor of 32-bit float values or tensor of 64-bit float values or memref of any type values, but got 'none'
+```
