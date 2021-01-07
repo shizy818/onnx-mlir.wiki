@@ -218,4 +218,10 @@ $ python -m tf2onnx.convert --saved-model ./attention_decoder --output attention
 $ python -m tf2onnx.convert --saved-model ./attention_encoder --output attention_encoder.onnx --opset 10
 ```
 
-attention_encoder & attention_decoder have multiple inputs, which can not be handled by onnx-mlir.
+Step 3: Compile to ONNX-MLIR binary model
+
+```shell
+$ onnx-mlir --EmitJNI attention_decoder.onnx
+error: operand #0 does not dominate this use
+```
+JNI archive cnn.jar has been compiled.
