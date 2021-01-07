@@ -224,4 +224,3 @@ Step 3: Compile to ONNX-MLIR binary model
 $ onnx-mlir --EmitJNI attention_decoder.onnx
 error: operand #0 does not dominate this use
 ```
-JNI archive cnn.jar has been compiled.
