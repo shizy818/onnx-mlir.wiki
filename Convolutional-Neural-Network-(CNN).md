@@ -623,6 +623,6 @@ Benchmark           Time             CPU   Iterations
 BM_Predict     320822 ns       320735 ns         1944
 ```
 
-| Platform  | Batch size    | onnx-mlir C | onnx-mlir JNI | onnxrt C |
-| --------- | ------------- | ----------- | ------------- | -------- |
-| x86       | 1             | 5840us      | 5776us        | 320us    |
+| Platform  | Batch size    | onnx-mlir C | onnx-mlir JNI | onnxrt python | onnxrt C |
+| --------- | ------------- | ----------- | ------------- | ------------- | -------- |
+| x86       | 1             | 5840us      | 5776us        | 112us         | 320us    |
